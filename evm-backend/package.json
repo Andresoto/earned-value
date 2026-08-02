@@ -1,0 +1,22 @@
+{
+  "name": "earned-value-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsnd --respawn --clear src/app.ts",
+    "build": "tsc",
+    "start": "npm run build && node dist/app.js"
+  },
+  "dependencies": {
+    "dotenv": "~17.4.2",
+    "env-var": "~7.5.0",
+    "express": "~5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "~5.0.6",
+    "@types/node": "~26.1.2",
+    "ts-node-dev": "~2.0.0",
+    "typescript": "~5.7.3"
+  }
+}
