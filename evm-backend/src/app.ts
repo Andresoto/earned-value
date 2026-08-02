@@ -6,7 +6,7 @@ import { GetProjectUseCase } from "./domain/usecases/get-project.use-case";
 import { ListProjectsUseCase } from "./domain/usecases/list-projects.use-case";
 import { UpdateProjectUseCase } from "./domain/usecases/update-project.use-case";
 import { DeleteProjectUseCase } from "./domain/usecases/delete-project.use-case";
-import { ProjectController } from "./presentation/controller/project.controller";
+import { ProjectController } from "./presentation/project/project.controller";
 import { createExpressApp } from "./presentation/express-app";
 
 const projectRepository = new PrismaProjectRepository(prismaClient);

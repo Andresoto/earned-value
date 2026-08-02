@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { ProjectController } from "../controller/project.controller";
+import { ProjectController } from "./project.controller";
 
 export function createProjectRouter(projectController: ProjectController): Router {
     const router = Router();

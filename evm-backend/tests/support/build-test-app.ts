@@ -5,7 +5,7 @@ import { GetProjectUseCase } from "../../src/domain/usecases/get-project.use-cas
 import { ListProjectsUseCase } from "../../src/domain/usecases/list-projects.use-case";
 import { UpdateProjectUseCase } from "../../src/domain/usecases/update-project.use-case";
 import { DeleteProjectUseCase } from "../../src/domain/usecases/delete-project.use-case";
-import { ProjectController } from "../../src/presentation/controller/project.controller";
+import { ProjectController } from "../../src/presentation/project/project.controller";
 import { createExpressApp } from "../../src/presentation/express-app";
 
 export function buildTestApp(): Express {
