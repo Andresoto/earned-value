@@ -34,10 +34,7 @@ export class Activity {
         ActivityProps,
         "name" | "budgetAtCompletion" | "plannedProgressPercentage" | "actualProgressPercentage" | "actualCost" | "projectId"
     > {
-        const name = input.name?.trim();
-        if (!name) {
-            throw new InvalidActivityInputError("Activity name must not be empty");
-        }
+        const name = assertValidName(input.name);
 
         Project.assertValidId(input.projectId);
         assertNonNegativeAmount(input.budgetAtCompletion, "budgetAtCompletion");
@@ -104,14 +101,23 @@ export class Activity {
     }
 }
 
-function assertNonNegativeAmount(value: number, fieldName: string): void {
+function assertNonNegativeAmount(value: unknown, fieldName: string): asserts value is number {
     if (typeof value !== "number" || Number.isNaN(value) || value < 0) {
         throw new InvalidActivityInputError(`${fieldName} must be a number greater than or equal to 0`);
     }
 }
 
-function assertValidPercentage(value: number, fieldName: string): void {
+function assertValidPercentage(value: unknown, fieldName: string): asserts value is number {
     if (typeof value !== "number" || Number.isNaN(value) || value < 0 || value > 100) {
         throw new InvalidActivityInputError(`${fieldName} must be a number between 0 and 100`);
     }
 }
+
+function assertValidName(name: unknown): string {
+    if (typeof name !== "string" || !name.trim()) {
+        throw new InvalidActivityInputError("Activity name must not be empty");
+    }
+    return name.trim();
+}
+
+export { assertNonNegativeAmount, assertValidPercentage, assertValidName };

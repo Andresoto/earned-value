@@ -20,15 +20,10 @@ export class Project {
 
     // Validates business invariants before a new Project can exist.
     static create(input: CreateProjectInput): Pick<ProjectProps, "name" | "description"> {
-        const name = input.name?.trim();
-        if (!name) {
-            throw new InvalidProjectInputError("Project name must not be empty");
-        }
+        const name = assertValidName(input.name);
+        const description = assertValidDescription(input.description);
 
-        return {
-            name,
-            description: input.description?.trim() || null,
-        };
+        return { name, description };
     }
 
     // Rehydrates a Project already known to be valid (e.g. loaded from persistence).
@@ -63,3 +58,22 @@ export class Project {
         return this.props.updatedAt;
     }
 }
+
+function assertValidName(name: unknown): string {
+    if (typeof name !== "string" || !name.trim()) {
+        throw new InvalidProjectInputError("Project name must not be empty");
+    }
+    return name.trim();
+}
+
+function assertValidDescription(description: unknown): string | null {
+    if (description === undefined || description === null) {
+        return null;
+    }
+    if (typeof description !== "string") {
+        throw new InvalidProjectInputError("Project description must be a string");
+    }
+    return description.trim() || null;
+}
+
+export { assertValidName, assertValidDescription };

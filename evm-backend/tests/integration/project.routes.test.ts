@@ -103,6 +103,26 @@ describe("Project routes", () => {
 
             expect(response.status).toBe(HttpStatus.BAD_REQUEST);
         });
+
+        it("returns 400 instead of 500 when name has the wrong type", async () => {
+            const createResponse = await request(app).post("/api/projects").send({ name: "Project A" });
+
+            const response = await request(app).put(`/api/projects/${createResponse.body.id}`).send({ name: 123 });
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
+            expect(response.body).toHaveProperty("message");
+        });
+
+        it("returns 400 instead of 500 when description has the wrong type", async () => {
+            const createResponse = await request(app).post("/api/projects").send({ name: "Project A" });
+
+            const response = await request(app)
+                .put(`/api/projects/${createResponse.body.id}`)
+                .send({ description: false });
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
+            expect(response.body).toHaveProperty("message");
+        });
     });
 
     describe("DELETE /api/projects/:id", () => {

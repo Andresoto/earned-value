@@ -179,6 +179,32 @@ describe("Activity routes", () => {
 
             expect(response.status).toBe(HttpStatus.BAD_REQUEST);
         });
+
+        it("returns 400 instead of 500 when name has the wrong type", async () => {
+            const projectId = await createProject(app);
+            const createResponse = await request(app)
+                .post(`/api/projects/${projectId}/activities`)
+                .send(validActivityPayload);
+
+            const response = await request(app).put(`/api/activities/${createResponse.body.id}`).send({ name: true });
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
+            expect(response.body).toHaveProperty("message");
+        });
+
+        it("returns 400 instead of 500 when a numeric field has the wrong type", async () => {
+            const projectId = await createProject(app);
+            const createResponse = await request(app)
+                .post(`/api/projects/${projectId}/activities`)
+                .send(validActivityPayload);
+
+            const response = await request(app)
+                .put(`/api/activities/${createResponse.body.id}`)
+                .send({ actualCost: "not-a-number" });
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
+            expect(response.body).toHaveProperty("message");
+        });
     });
 
     describe("DELETE /api/activities/:id", () => {

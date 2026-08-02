@@ -1,7 +1,6 @@
-import { Project } from "../../project/project.entity";
+import { Project, assertValidDescription, assertValidName } from "../../project/project.entity";
 import { ProjectRepository, UpdateProjectData } from "../../repository/project.repository";
 import { ProjectNotFoundError } from "../../errors/project-not-found.error";
-import { InvalidProjectInputError } from "../../errors/invalid-project-input.error";
 
 export class UpdateProjectUseCase {
     constructor(private readonly projectRepository: ProjectRepository) {}
@@ -14,14 +13,12 @@ export class UpdateProjectUseCase {
             throw new ProjectNotFoundError(id);
         }
 
-        const trimmedName = input.name?.trim();
-        if (input.name !== undefined && !trimmedName) {
-            throw new InvalidProjectInputError("Project name must not be empty");
-        }
+        const trimmedName = input.name !== undefined ? assertValidName(input.name) : undefined;
+        const trimmedDescription = input.description !== undefined ? assertValidDescription(input.description) : undefined;
 
         return this.projectRepository.update(id, {
             ...(trimmedName !== undefined ? { name: trimmedName } : {}),
-            ...(input.description !== undefined ? { description: input.description?.trim() || null } : {}),
+            ...(trimmedDescription !== undefined ? { description: trimmedDescription } : {}),
         });
     }
 }
