@@ -7,6 +7,8 @@ export class UpdateProjectUseCase {
     constructor(private readonly projectRepository: ProjectRepository) {}
 
     async execute(id: string, input: UpdateProjectData): Promise<Project> {
+        Project.assertValidId(id);
+
         const existingProject = await this.projectRepository.findById(id);
         if (!existingProject) {
             throw new ProjectNotFoundError(id);

@@ -1,5 +1,7 @@
 import { InvalidProjectInputError } from "../errors/invalid-project-input.error";
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export interface ProjectProps {
     id: string;
     name: string;
@@ -32,6 +34,13 @@ export class Project {
     // Rehydrates a Project already known to be valid (e.g. loaded from persistence).
     static reconstruct(props: ProjectProps): Project {
         return new Project(props);
+    }
+
+    // Guards against malformed ids reaching persistence (the id column is a Postgres UUID).
+    static assertValidId(id: string): void {
+        if (!UUID_PATTERN.test(id)) {
+            throw new InvalidProjectInputError(`Invalid project id: ${id}`);
+        }
     }
 
     get id(): string {

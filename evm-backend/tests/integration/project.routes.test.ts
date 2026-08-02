@@ -64,9 +64,16 @@ describe("Project routes", () => {
         });
 
         it("returns 404 when the project does not exist", async () => {
-            const response = await request(app).get("/api/projects/non-existent-id");
+            const response = await request(app).get("/api/projects/00000000-0000-0000-0000-000000000000");
 
             expect(response.status).toBe(HttpStatus.NOT_FOUND);
+            expect(response.body).toHaveProperty("message");
+        });
+
+        it("returns 400 when the id is not a valid uuid", async () => {
+            const response = await request(app).get("/api/projects/non-existent-id");
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
             expect(response.body).toHaveProperty("message");
         });
     });
@@ -84,9 +91,17 @@ describe("Project routes", () => {
         });
 
         it("returns 404 when updating a project that does not exist", async () => {
-            const response = await request(app).put("/api/projects/non-existent-id").send({ name: "Anything" });
+            const response = await request(app)
+                .put("/api/projects/00000000-0000-0000-0000-000000000000")
+                .send({ name: "Anything" });
 
             expect(response.status).toBe(HttpStatus.NOT_FOUND);
+        });
+
+        it("returns 400 when the id is not a valid uuid", async () => {
+            const response = await request(app).put("/api/projects/non-existent-id").send({ name: "Anything" });
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
         });
     });
 
@@ -104,9 +119,15 @@ describe("Project routes", () => {
         });
 
         it("returns 404 when deleting a project that does not exist", async () => {
-            const response = await request(app).delete("/api/projects/non-existent-id");
+            const response = await request(app).delete("/api/projects/00000000-0000-0000-0000-000000000000");
 
             expect(response.status).toBe(HttpStatus.NOT_FOUND);
+        });
+
+        it("returns 400 when the id is not a valid uuid", async () => {
+            const response = await request(app).delete("/api/projects/non-existent-id");
+
+            expect(response.status).toBe(HttpStatus.BAD_REQUEST);
         });
     });
 });
