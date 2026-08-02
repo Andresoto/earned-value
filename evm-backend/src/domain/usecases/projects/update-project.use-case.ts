@@ -1,7 +1,7 @@
-import { Project } from "../project/project.entity";
-import { ProjectRepository, UpdateProjectData } from "../repository/project.repository";
-import { ProjectNotFoundError } from "../errors/project-not-found.error";
-import { InvalidProjectInputError } from "../errors/invalid-project-input.error";
+import { Project } from "../../project/project.entity";
+import { ProjectRepository, UpdateProjectData } from "../../repository/project.repository";
+import { ProjectNotFoundError } from "../../errors/project-not-found.error";
+import { InvalidProjectInputError } from "../../errors/invalid-project-input.error";
 
 export class UpdateProjectUseCase {
     constructor(private readonly projectRepository: ProjectRepository) {}
