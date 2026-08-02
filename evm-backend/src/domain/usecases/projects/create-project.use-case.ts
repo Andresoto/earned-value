@@ -1,5 +1,5 @@
-import { Project, CreateProjectInput } from "../project/project.entity";
-import { ProjectRepository } from "../repository/project.repository";
+import { Project, CreateProjectInput } from "../../project/project.entity";
+import { ProjectRepository } from "../../repository/project.repository";
 
 export class CreateProjectUseCase {
     constructor(private readonly projectRepository: ProjectRepository) {}

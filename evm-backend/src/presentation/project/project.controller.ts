@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
-import { CreateProjectUseCase } from "../../domain/usecases/create-project.use-case";
-import { GetProjectUseCase } from "../../domain/usecases/get-project.use-case";
-import { ListProjectsUseCase } from "../../domain/usecases/list-projects.use-case";
-import { UpdateProjectUseCase } from "../../domain/usecases/update-project.use-case";
-import { DeleteProjectUseCase } from "../../domain/usecases/delete-project.use-case";
+import { CreateProjectUseCase } from "../../domain/usecases/projects/create-project.use-case";
+import { GetProjectUseCase } from "../../domain/usecases/projects/get-project.use-case";
+import { ListProjectsUseCase } from "../../domain/usecases/projects/list-projects.use-case";
+import { UpdateProjectUseCase } from "../../domain/usecases/projects/update-project.use-case";
+import { DeleteProjectUseCase } from "../../domain/usecases/projects/delete-project.use-case";
 import { HttpStatus } from "../http/http-status";
 import { toProjectResponse } from "../mapper/project.response.mapper";
 
