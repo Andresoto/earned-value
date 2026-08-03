@@ -19,118 +19,200 @@ function buildActivity(props: {
 }
 
 describe("EvmCalculationService", () => {
-    it("calculates indicators for normal values", () => {
-        const result = EvmCalculationService.calculate({
-            budgetAtCompletion: 10000,
-            plannedPercentage: 0.5,
-            actualPercentage: 0.4,
-            actualCost: 4500,
+    describe("calculate", () => {
+        it("computes favorable indicators when the project is ahead and under budget", () => {
+            // Arrange
+            const input = {
+                budgetAtCompletion: 1000,
+                plannedPercentage: 0.4,
+                actualPercentage: 0.5,
+                actualCost: 250,
+            };
+
+            // Act
+            const result = EvmCalculationService.calculate(input);
+
+            // Assert
+            expect(result.pv).toBe(400);
+            expect(result.ev).toBe(500);
+            expect(result.cv).toBe(250);
+            expect(result.sv).toBe(100);
+            expect(result.cpi).toBe(2);
+            expect(result.spi).toBe(1.25);
+            expect(result.eac).toBe(500);
+            expect(result.vac).toBe(500);
+            expect(result.cpiInterpretation).toBe("Bajo presupuesto");
+            expect(result.spiInterpretation).toBe("Adelantado");
         });
 
-        expect(result.pv).toBe(5000);
-        expect(result.ev).toBe(4000);
-        expect(result.cv).toBe(-500);
-        expect(result.sv).toBe(-1000);
-        expect(result.cpi).toBeCloseTo(0.8889, 4);
-        expect(result.spi).toBe(0.8);
-        expect(result.eac).toBe(11250);
-        expect(result.vac).toBe(-1250);
-        expect(result.cpiInterpretation).toBe("Sobre presupuesto");
-        expect(result.spiInterpretation).toBe("Atrasado");
-    });
+        it("computes unfavorable indicators when the project is behind and over budget", () => {
+            // Arrange
+            const input = {
+                budgetAtCompletion: 1000,
+                plannedPercentage: 0.6,
+                actualPercentage: 0.3,
+                actualCost: 600,
+            };
 
-    it("handles AC = 0 without dividing by zero", () => {
-        const result = EvmCalculationService.calculate({
-            budgetAtCompletion: 10000,
-            plannedPercentage: 0.3,
-            actualPercentage: 0.2,
-            actualCost: 0,
-        });
+            // Act
+            const result = EvmCalculationService.calculate(input);
 
-        expect(result.pv).toBe(3000);
-        expect(result.ev).toBe(2000);
-        expect(result.cv).toBe(2000);
-        expect(result.cpi).toBe(1);
-        expect(result.eac).toBe(10000);
-        expect(result.vac).toBe(0);
-        expect(result.cpiInterpretation).toBe("En presupuesto");
-        expect(result.spiInterpretation).toBe("Atrasado");
-    });
-
-    it("handles PV = 0 (no planned progress yet) without dividing by zero", () => {
-        const result = EvmCalculationService.calculate({
-            budgetAtCompletion: 10000,
-            plannedPercentage: 0,
-            actualPercentage: 0.1,
-            actualCost: 800,
-        });
-
-        expect(result.pv).toBe(0);
-        expect(result.ev).toBe(1000);
-        expect(result.sv).toBe(1000);
-        expect(result.spi).toBe(1);
-        expect(result.cpi).toBe(1.25);
-        expect(result.eac).toBe(8000);
-        expect(result.vac).toBe(2000);
-        expect(result.spiInterpretation).toBe("A tiempo");
-        expect(result.cpiInterpretation).toBe("Bajo presupuesto");
-    });
-
-    it("handles actual progress = 0 (no value earned yet) without dividing by zero", () => {
-        const result = EvmCalculationService.calculate({
-            budgetAtCompletion: 10000,
-            plannedPercentage: 0.5,
-            actualPercentage: 0,
-            actualCost: 1000,
-        });
-
-        expect(result.ev).toBe(0);
-        expect(result.cv).toBe(-1000);
-        expect(result.sv).toBe(-5000);
-        expect(result.cpi).toBe(0);
-        expect(result.spi).toBe(0);
-        expect(result.eac).toBe(10000);
-        expect(result.vac).toBe(0);
-        expect(result.cpiInterpretation).toBe("Sobre presupuesto");
-        expect(result.spiInterpretation).toBe("Atrasado");
-    });
-
-    describe("calculateProjectConsolidatedEvm", () => {
-        it("sums absolute BAC/PV/EV/AC across activities before deriving CPI/SPI/EAC/VAC", () => {
-            const activities = [
-                buildActivity({
-                    budgetAtCompletion: 10000,
-                    plannedProgressPercentage: 50,
-                    actualProgressPercentage: 40,
-                    actualCost: 4500,
-                }),
-                buildActivity({
-                    budgetAtCompletion: 5000,
-                    plannedProgressPercentage: 100,
-                    actualProgressPercentage: 100,
-                    actualCost: 5200,
-                }),
-            ];
-
-            const result = EvmCalculationService.calculateProjectConsolidatedEvm(activities);
-
-            expect(result.totalBAC).toBe(15000);
-            expect(result.totalPV).toBe(10000);
-            expect(result.totalEV).toBe(9000);
-            expect(result.totalAC).toBe(9700);
-            expect(result.totalCV).toBe(-700);
-            expect(result.totalSV).toBe(-1000);
-            expect(result.totalCPI).toBeCloseTo(0.9278, 4);
-            expect(result.totalSPI).toBe(0.9);
-            expect(result.totalEAC).toBeCloseTo(16166.6667, 4);
-            expect(result.totalVAC).toBeCloseTo(-1166.6667, 4);
+            // Assert
+            expect(result.pv).toBe(600);
+            expect(result.ev).toBe(300);
+            expect(result.cv).toBe(-300);
+            expect(result.sv).toBe(-300);
+            expect(result.cpi).toBe(0.5);
+            expect(result.spi).toBe(0.5);
+            expect(result.eac).toBe(2000);
+            expect(result.vac).toBe(-1000);
             expect(result.cpiInterpretation).toBe("Sobre presupuesto");
             expect(result.spiInterpretation).toBe("Atrasado");
         });
 
-        it("returns safe zeros for an empty activities array", () => {
-            const result = EvmCalculationService.calculateProjectConsolidatedEvm([]);
+        it("interprets CPI = 1 and SPI = 1 as exactly on budget and on schedule", () => {
+            // Arrange
+            const input = {
+                budgetAtCompletion: 1000,
+                plannedPercentage: 0.5,
+                actualPercentage: 0.5,
+                actualCost: 500,
+            };
 
+            // Act
+            const result = EvmCalculationService.calculate(input);
+
+            // Assert
+            expect(result.cv).toBe(0);
+            expect(result.sv).toBe(0);
+            expect(result.cpi).toBe(1);
+            expect(result.spi).toBe(1);
+            expect(result.eac).toBe(1000);
+            expect(result.vac).toBe(0);
+            expect(result.cpiInterpretation).toBe("En presupuesto");
+            expect(result.spiInterpretation).toBe("A tiempo");
+        });
+
+        it("falls back to perfect cost efficiency when AC = 0, avoiding division by zero", () => {
+            // Arrange
+            const input = {
+                budgetAtCompletion: 1000,
+                plannedPercentage: 0.4,
+                actualPercentage: 0.2,
+                actualCost: 0,
+            };
+
+            // Act
+            const result = EvmCalculationService.calculate(input);
+
+            // Assert
+            expect(result.pv).toBe(400);
+            expect(result.ev).toBe(200);
+            expect(result.cv).toBe(200);
+            expect(result.cpi).toBe(1);
+            expect(Number.isFinite(result.cpi)).toBe(true);
+            expect(result.eac).toBe(1000);
+            expect(result.vac).toBe(0);
+            expect(result.cpiInterpretation).toBe("En presupuesto");
+            expect(result.spi).toBe(0.5);
+            expect(result.spiInterpretation).toBe("Atrasado");
+        });
+
+        it("falls back to on-schedule performance when PV = 0, avoiding division by zero", () => {
+            // Arrange
+            const input = {
+                budgetAtCompletion: 1000,
+                plannedPercentage: 0,
+                actualPercentage: 0.2,
+                actualCost: 100,
+            };
+
+            // Act
+            const result = EvmCalculationService.calculate(input);
+
+            // Assert
+            expect(result.pv).toBe(0);
+            expect(result.ev).toBe(200);
+            expect(result.sv).toBe(200);
+            expect(result.spi).toBe(1);
+            expect(Number.isFinite(result.spi)).toBe(true);
+            expect(result.spiInterpretation).toBe("A tiempo");
+            expect(result.cpi).toBe(2);
+            expect(result.eac).toBe(500);
+            expect(result.vac).toBe(500);
+        });
+
+        it("zeroes EV and flags a schedule/cost delay when actual progress = 0", () => {
+            // Arrange
+            const input = {
+                budgetAtCompletion: 1000,
+                plannedPercentage: 0.5,
+                actualPercentage: 0,
+                actualCost: 300,
+            };
+
+            // Act
+            const result = EvmCalculationService.calculate(input);
+
+            // Assert
+            expect(result.ev).toBe(0);
+            expect(result.cv).toBe(-300);
+            expect(result.sv).toBe(-500);
+            expect(result.cpi).toBe(0);
+            expect(result.spi).toBe(0);
+            // CPI = 0 has no ratio to divide by, so EAC safely falls back to the original budget.
+            expect(result.eac).toBe(1000);
+            expect(result.vac).toBe(0);
+            expect(result.cpiInterpretation).toBe("Sobre presupuesto");
+            expect(result.spiInterpretation).toBe("Atrasado");
+        });
+    });
+
+    describe("calculateProjectConsolidatedEvm", () => {
+        it("derives totals from summed absolute values instead of averaging individual CPI/SPI", () => {
+            // Arrange: activity CPIs are 2 and 0.6667 (naive average would be ~1.333),
+            // but summing AC/EV first must yield a total CPI of exactly 1.
+            const activities = [
+                buildActivity({
+                    budgetAtCompletion: 2000,
+                    plannedProgressPercentage: 50,
+                    actualProgressPercentage: 50,
+                    actualCost: 500,
+                }),
+                buildActivity({
+                    budgetAtCompletion: 2000,
+                    plannedProgressPercentage: 50,
+                    actualProgressPercentage: 50,
+                    actualCost: 1500,
+                }),
+            ];
+
+            // Act
+            const result = EvmCalculationService.calculateProjectConsolidatedEvm(activities);
+
+            // Assert
+            expect(result.totalBAC).toBe(4000);
+            expect(result.totalPV).toBe(2000);
+            expect(result.totalEV).toBe(2000);
+            expect(result.totalAC).toBe(2000);
+            expect(result.totalCV).toBe(0);
+            expect(result.totalSV).toBe(0);
+            expect(result.totalCPI).toBe(1);
+            expect(result.totalSPI).toBe(1);
+            expect(result.totalEAC).toBe(4000);
+            expect(result.totalVAC).toBe(0);
+            expect(result.cpiInterpretation).toBe("En presupuesto");
+            expect(result.spiInterpretation).toBe("A tiempo");
+        });
+
+        it("returns every total as 0 and every index as 1 when there are no activities", () => {
+            // Arrange
+            const activities: Activity[] = [];
+
+            // Act
+            const result = EvmCalculationService.calculateProjectConsolidatedEvm(activities);
+
+            // Assert
             expect(result).toEqual({
                 totalBAC: 0,
                 totalPV: 0,
@@ -145,6 +227,63 @@ describe("EvmCalculationService", () => {
                 cpiInterpretation: "En presupuesto",
                 spiInterpretation: "A tiempo",
             });
+        });
+
+        it("falls back EAC to the budget when total CPI is exactly 0 (cost incurred, no value earned)", () => {
+            // Arrange: no progress delivered yet, but cost was already incurred, so total EV = 0 while total AC > 0.
+            const activities = [
+                buildActivity({
+                    budgetAtCompletion: 1000,
+                    plannedProgressPercentage: 50,
+                    actualProgressPercentage: 0,
+                    actualCost: 300,
+                }),
+            ];
+
+            // Act
+            const result = EvmCalculationService.calculateProjectConsolidatedEvm(activities);
+
+            // Assert
+            expect(result.totalEV).toBe(0);
+            expect(result.totalAC).toBe(300);
+            expect(result.totalCV).toBe(-300);
+            expect(result.totalSV).toBe(-500);
+            expect(result.totalCPI).toBe(0);
+            expect(result.totalSPI).toBe(0);
+            // CPI = 0 has no ratio to divide by, so EAC safely falls back to the total budget.
+            expect(result.totalEAC).toBe(1000);
+            expect(result.totalVAC).toBe(0);
+            expect(result.cpiInterpretation).toBe("Sobre presupuesto");
+            expect(result.spiInterpretation).toBe("Atrasado");
+        });
+
+        it("keeps EAC equal to the budget when activities exist but have no progress or cost yet", () => {
+            // Arrange: freshly created activities have a budget but zero planned/actual progress and zero cost.
+            const activities = [
+                buildActivity({
+                    budgetAtCompletion: 1000,
+                    plannedProgressPercentage: 0,
+                    actualProgressPercentage: 0,
+                    actualCost: 0,
+                }),
+            ];
+
+            // Act
+            const result = EvmCalculationService.calculateProjectConsolidatedEvm(activities);
+
+            // Assert
+            expect(result.totalBAC).toBe(1000);
+            expect(result.totalPV).toBe(0);
+            expect(result.totalEV).toBe(0);
+            expect(result.totalAC).toBe(0);
+            expect(result.totalCV).toBe(0);
+            expect(result.totalSV).toBe(0);
+            expect(result.totalCPI).toBe(1);
+            expect(result.totalSPI).toBe(1);
+            expect(result.totalEAC).toBe(1000);
+            expect(result.totalVAC).toBe(0);
+            expect(result.cpiInterpretation).toBe("En presupuesto");
+            expect(result.spiInterpretation).toBe("A tiempo");
         });
     });
 });
