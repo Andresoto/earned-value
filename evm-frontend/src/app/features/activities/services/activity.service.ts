@@ -1,8 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { Activity, CreateActivityDto, UpdateActivityDto } from '../models/activity.interface';
+import { environment } from '../../../../environments/environment';
+import { Activity, CreateActivityDto, UpdateActivityDto } from '../../../shared/models/activity.interface';
 
 @Injectable({ providedIn: 'root' })
 export class ActivityService {

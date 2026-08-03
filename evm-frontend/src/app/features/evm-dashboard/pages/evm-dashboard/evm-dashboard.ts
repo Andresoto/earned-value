@@ -1,9 +1,9 @@
-import { Component, DestroyRef, ElementRef, ViewChild, computed, effect, inject, input } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, effect, inject, input, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Chart, ChartConfiguration } from 'chart.js/auto';
-import { EvmSummaryService } from '../../../../core/services/evm-summary.service';
-import { ProjectEvmSummaryResponse } from '../../../../core/models/project-evm-summary.interface';
+import { EvmSummaryService } from '../../services/evm-summary.service';
+import { ProjectEvmSummaryResponse } from '../../models/project-evm-summary.interface';
 
 @Component({
   selector: 'app-evm-dashboard',
@@ -15,7 +15,7 @@ import { ProjectEvmSummaryResponse } from '../../../../core/models/project-evm-s
 export class EvmDashboard {
   readonly projectId = input.required<string>();
 
-  @ViewChild('evmChartCanvas') private readonly chartCanvasRef?: ElementRef<HTMLCanvasElement>;
+  private readonly chartCanvasRef = viewChild<ElementRef<HTMLCanvasElement>>('evmChartCanvas');
   private chart: Chart | null = null;
 
   private readonly evmSummaryService = inject(EvmSummaryService);
@@ -32,11 +32,11 @@ export class EvmDashboard {
       this.evmSummaryService.getProjectSummary(this.projectId()).subscribe();
     }, { allowSignalWrites: true });
 
-    // Re-runs when `summary()` changes; by then the `@if` in the template already rendered the canvas.
     effect(() => {
       const data = this.summary();
-      if (data && this.chartCanvasRef) {
-        this.renderChart(data);
+      const canvasRef = this.chartCanvasRef();
+      if (data && canvasRef) {
+        this.renderChart(data, canvasRef.nativeElement);
       }
     });
 
@@ -47,12 +47,7 @@ export class EvmDashboard {
     return indexValue >= 1 ? 'status-green' : 'status-red';
   }
 
-  private renderChart(data: ProjectEvmSummaryResponse): void {
-    const canvas = this.chartCanvasRef?.nativeElement;
-    if (!canvas) {
-      return;
-    }
-
+  private renderChart(data: ProjectEvmSummaryResponse, canvas: HTMLCanvasElement): void {
     const labels = data.activitiesDetails.map(({ activity }) => activity.name);
     const pvData = data.activitiesDetails.map(({ evm }) => evm.pv);
     const evData = data.activitiesDetails.map(({ evm }) => evm.ev);
@@ -83,3 +78,4 @@ export class EvmDashboard {
     this.chart = new Chart(canvas, config);
   }
 }
+

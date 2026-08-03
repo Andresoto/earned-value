@@ -1,5 +1,5 @@
-import { Project } from './project.interface';
-import { Activity } from './activity.interface';
+import { Project } from '../../../shared/models/project.interface';
+import { Activity } from '../../../shared/models/activity.interface';
 
 export type CpiInterpretation = 'Bajo presupuesto' | 'Sobre presupuesto' | 'En presupuesto';
 export type SpiInterpretation = 'Adelantado' | 'Atrasado' | 'A tiempo';

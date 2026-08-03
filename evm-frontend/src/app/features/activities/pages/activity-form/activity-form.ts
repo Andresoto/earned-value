@@ -2,7 +2,7 @@ import { Component, inject, input, computed, effect } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ActivityService } from '../../../../core/services/activity.service';
+import { ActivityService } from '../../services/activity.service';
 import { AlertService } from '../../../../shared/services/alert.service';
 
 @Component({

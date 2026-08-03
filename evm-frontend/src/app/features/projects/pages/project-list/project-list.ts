@@ -1,7 +1,7 @@
 import { Component, inject, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ProjectService } from '../../../../core/services/project.service';
+import { ProjectService } from '../../services/project.service';
 import { AlertService } from '../../../../shared/services/alert.service';
 import { ConfirmDialogService } from '../../../../shared/services/confirm-dialog.service';
 
