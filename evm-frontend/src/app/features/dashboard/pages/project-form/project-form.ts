@@ -2,7 +2,8 @@ import { Component, inject, signal, effect } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ProjectService } from '../../../core/services/project.service';
+import { ProjectService } from '../../../../core/services/project.service';
+import { AlertService } from '../../../../shared/services/alert.service';
 
 @Component({
   selector: 'app-project-form',
@@ -14,6 +15,7 @@ import { ProjectService } from '../../../core/services/project.service';
 export class ProjectForm {
   private readonly fb = inject(FormBuilder);
   private readonly projectService = inject(ProjectService);
+  private readonly alertService = inject(AlertService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -28,23 +30,24 @@ export class ProjectForm {
   readonly projectId = signal<string | null>(null);
 
   constructor() {
-    effect(async () => {
+    effect(() => {
       const id = this.route.snapshot.paramMap.get('id');
       if (id) {
         this.projectId.set(id);
         this.isEditMode.set(true);
-        const project = await this.projectService.getProject(id);
-        if (project) {
-          this.form.patchValue({
-            name: project.name,
-            description: project.description
-          });
-        }
+        this.projectService.getProject(id).subscribe((project) => {
+          if (project) {
+            this.form.patchValue({
+              name: project.name,
+              description: project.description
+            });
+          }
+        });
       }
     });
   }
 
-  async onSubmit(): Promise<void> {
+  onSubmit(): void {
     if (!this.form.valid) {
       return;
     }
@@ -52,23 +55,29 @@ export class ProjectForm {
     const formValue = this.form.getRawValue();
 
     if (this.isEditMode() && this.projectId()) {
-      const success = await this.projectService.updateProject(this.projectId()!, {
-        name: formValue.name || '',
-        description: formValue.description || ''
-      });
-      if (success) {
-        alert('Project updated successfully');
-        this.router.navigate(['/projects']);
-      }
+      this.projectService
+        .updateProject(this.projectId()!, {
+          name: formValue.name || '',
+          description: formValue.description || ''
+        })
+        .subscribe((updated) => {
+          if (updated) {
+            this.alertService.success('Project updated successfully');
+            this.router.navigate(['/projects']);
+          }
+        });
     } else {
-      const success = await this.projectService.createProject({
-        name: formValue.name || '',
-        description: formValue.description || ''
-      });
-      if (success) {
-        alert('Project created successfully');
-        this.router.navigate(['/projects']);
-      }
+      this.projectService
+        .createProject({
+          name: formValue.name || '',
+          description: formValue.description || ''
+        })
+        .subscribe((created) => {
+          if (created) {
+            this.alertService.success('Project created successfully');
+            this.router.navigate(['/projects']);
+          }
+        });
     }
   }
 

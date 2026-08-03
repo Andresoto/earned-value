@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 
 import { Navbar } from '../navbar/navbar';
 import { Sidebar } from '../sidebar/sidebar';
+import { Alert } from '../../../shared/components/alert/alert';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, Navbar, Sidebar],
+  imports: [RouterOutlet, Navbar, Sidebar, Alert],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'
 })
