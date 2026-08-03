@@ -20,6 +20,18 @@ export const routes: Routes = [
           {
             path: 'projects/edit/:id',
             loadComponent: () => import('./features/dashboard/pages/project-form/project-form').then((m) => m.ProjectForm)
+          },
+          {
+            path: 'projects/:projectId/activities',
+            loadComponent: () => import('./features/activities/pages/activity-list/activity-list').then((m) => m.ActivityList)
+          },
+          {
+            path: 'projects/:projectId/activities/new',
+            loadComponent: () => import('./features/activities/pages/activity-form/activity-form').then((m) => m.ActivityForm)
+          },
+          {
+            path: 'projects/:projectId/activities/edit/:activityId',
+            loadComponent: () => import('./features/activities/pages/activity-form/activity-form').then((m) => m.ActivityForm)
           }
         ]
       }
