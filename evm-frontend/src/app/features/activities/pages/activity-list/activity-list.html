@@ -1,0 +1,71 @@
+<div class="activity-list-container">
+  <div class="header">
+    <div>
+      <a routerLink="/projects" class="back-link">&larr; Back to Projects</a>
+      <h1>Activities</h1>
+    </div>
+    <a [routerLink]="['/projects', projectId(), 'activities', 'new']" class="btn btn-primary">
+      Create Activity
+    </a>
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-error">
+    <p>{{ error() }}</p>
+  </div>
+  }
+
+  @if (isLoading()) {
+  <div class="loading">
+    <p>Loading activities...</p>
+  </div>
+  } @else if (activities().length === 0) {
+  <div class="empty-state">
+    <p>
+      No activities found.
+      <a [routerLink]="['/projects', projectId(), 'activities', 'new']">Create your first activity</a>
+    </p>
+  </div>
+  } @else {
+  <div class="table-wrapper">
+    <table class="activities-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>BAC</th>
+          <th>Planned %</th>
+          <th>Actual %</th>
+          <th>AC</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (activity of activities(); track activity.id) {
+        <tr class="activity-row">
+          <td class="name">{{ activity.name }}</td>
+          <td class="number">{{ activity.budgetAtCompletion | number: '1.2-2' }}</td>
+          <td class="number">{{ activity.plannedProgressPercentage | number: '1.0-2' }}%</td>
+          <td class="number">{{ activity.actualProgressPercentage | number: '1.0-2' }}%</td>
+          <td class="number">{{ activity.actualCost | number: '1.2-2' }}</td>
+          <td class="actions">
+            <a
+              [routerLink]="['/projects', projectId(), 'activities', 'edit', activity.id]"
+              class="btn btn-secondary"
+            >
+              Edit
+            </a>
+            <button
+              type="button"
+              class="btn btn-danger"
+              (click)="onDeleteActivity(activity.id, activity.name)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

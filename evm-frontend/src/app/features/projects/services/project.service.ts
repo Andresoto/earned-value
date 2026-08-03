@@ -1,8 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { Project, CreateProjectDto, UpdateProjectDto } from '../models/project.interface';
+import { environment } from '../../../../environments/environment';
+import { Project, CreateProjectDto, UpdateProjectDto } from '../../../shared/models/project.interface';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {

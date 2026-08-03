@@ -1,4 +1,4 @@
-.project-list-container {
+.activity-list-container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -13,6 +13,18 @@
     margin: 0;
     font-size: 1.875rem;
     font-weight: 700;
+    color: var(--color-text);
+  }
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+
+  &:hover {
     color: var(--color-text);
   }
 }
@@ -49,7 +61,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.projects-table {
+.activities-table {
   width: 100%;
   border-collapse: collapse;
 
@@ -68,30 +80,33 @@
     letter-spacing: 0.05em;
   }
 
+  .activity-row {
+    border-bottom: 1px solid var(--color-border);
+
+    &:hover {
+      background-color: #f9fafb;
+    }
+  }
+
   td {
     padding: 1rem;
-    border-bottom: 1px solid var(--color-border);
+    // border-bottom: 1px solid var(--color-border);
     color: var(--color-text);
+    vertical-align: middle;
 
     &.name {
       font-weight: 600;
     }
 
-    &.description {
-      color: var(--color-text-secondary);
-      max-width: 300px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    &.created-at {
-      font-size: 0.875rem;
+    &.number {
+      font-variant-numeric: tabular-nums;
       color: var(--color-text-secondary);
     }
 
     &.actions {
       display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 0.5rem;
     }
   }

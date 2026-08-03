@@ -2,7 +2,7 @@ import { Component, inject, signal, effect } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ProjectService } from '../../../../core/services/project.service';
+import { ProjectService } from '../../services/project.service';
 import { AlertService } from '../../../../shared/services/alert.service';
 
 @Component({
