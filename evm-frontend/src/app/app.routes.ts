@@ -32,6 +32,10 @@ export const routes: Routes = [
           {
             path: 'projects/:projectId/activities/edit/:activityId',
             loadComponent: () => import('./features/activities/pages/activity-form/activity-form').then((m) => m.ActivityForm)
+          },
+          {
+            path: 'projects/:projectId/summary',
+            loadComponent: () => import('./features/evm-dashboard/pages/evm-dashboard/evm-dashboard').then((m) => m.EvmDashboard)
           }
         ]
       }

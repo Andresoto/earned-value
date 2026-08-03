@@ -1,0 +1,107 @@
+<div class="evm-dashboard-container">
+  <div class="header">
+    <a [routerLink]="['/projects']" class="back-link">&larr; Back to Projects</a>
+    <h1>EVM Dashboard</h1>
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-error">
+    <p>{{ error() }}</p>
+  </div>
+  }
+
+  @if (isLoading()) {
+  <div class="loading">
+    <p>Loading project summary...</p>
+  </div>
+  } @else if (projectSummary(); as summary) {
+  <section class="summary-cards">
+    <div class="card">
+      <span class="card-label">PV Total</span>
+      <span class="card-value">{{ summary.totalPV | number: '1.2-2' }}</span>
+    </div>
+    <div class="card">
+      <span class="card-label">EV Total</span>
+      <span class="card-value">{{ summary.totalEV | number: '1.2-2' }}</span>
+    </div>
+    <div class="card">
+      <span class="card-label">AC Total</span>
+      <span class="card-value">{{ summary.totalAC | number: '1.2-2' }}</span>
+    </div>
+    <div class="card" [class]="statusClass(summary.totalCPI)">
+      <span class="card-label">CPI Total</span>
+      <span class="card-value">
+        <span class="status-dot"></span>
+        {{ summary.totalCPI | number: '1.2-2' }}
+      </span>
+      <span class="card-hint">{{ summary.cpiInterpretation }}</span>
+    </div>
+    <div class="card" [class]="statusClass(summary.totalSPI)">
+      <span class="card-label">SPI Total</span>
+      <span class="card-value">
+        <span class="status-dot"></span>
+        {{ summary.totalSPI | number: '1.2-2' }}
+      </span>
+      <span class="card-hint">{{ summary.spiInterpretation }}</span>
+    </div>
+  </section>
+
+  <section class="chart-section">
+    <div class="chart-wrapper">
+      <canvas #evmChartCanvas></canvas>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <h2>Activity Detail</h2>
+    <div class="table-wrapper">
+      <table class="evm-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>PV</th>
+            <th>EV</th>
+            <th>CV</th>
+            <th>SV</th>
+            <th>CPI</th>
+            <th>SPI</th>
+            <th>EAC</th>
+            <th>VAC</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (detail of activitiesDetails(); track detail.activity.id) {
+          <tr>
+            <td class="name">{{ detail.activity.name }}</td>
+            <td class="number">{{ detail.evm.pv | number: '1.2-2' }}</td>
+            <td class="number">{{ detail.evm.ev | number: '1.2-2' }}</td>
+            <td class="number" [class.negative]="detail.evm.cv < 0">
+              {{ detail.evm.cv | number: '1.2-2' }}
+            </td>
+            <td class="number" [class.negative]="detail.evm.sv < 0">
+              {{ detail.evm.sv | number: '1.2-2' }}
+            </td>
+            <td class="number">
+              <span [class]="statusClass(detail.evm.cpi) + ' status-dot inline'"></span>
+              {{ detail.evm.cpi | number: '1.2-2' }}
+            </td>
+            <td class="number">
+              <span [class]="statusClass(detail.evm.spi) + ' status-dot inline'"></span>
+              {{ detail.evm.spi | number: '1.2-2' }}
+            </td>
+            <td class="number">{{ detail.evm.eac | number: '1.2-2' }}</td>
+            <td class="number" [class.negative]="detail.evm.vac < 0">
+              {{ detail.evm.vac | number: '1.2-2' }}
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="9" class="empty-state">No activities to analyze yet.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  }
+</div>

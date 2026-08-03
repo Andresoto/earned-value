@@ -36,6 +36,9 @@
           <td class="description">{{ project.description || '—' }}</td>
           <td class="created-at">{{ project.createdAt | date: 'short' }}</td>
           <td class="actions">
+            <a [routerLink]="['/projects', project.id, 'summary']" class="btn btn-secondary">
+              EVM
+            </a>
             <a [routerLink]="['/projects', project.id, 'activities']" class="btn btn-secondary">
               Activities
             </a>
