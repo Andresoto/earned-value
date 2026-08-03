@@ -1,0 +1,13 @@
+@if (alertService.alert(); as alert) {
+<div class="app-alert" [class]="'app-alert--' + alert.type" role="alert">
+  <span class="app-alert__message">{{ alert.message }}</span>
+  <button
+    type="button"
+    class="app-alert__close"
+    (click)="alertService.dismiss()"
+    aria-label="Close"
+  >
+    &times;
+  </button>
+</div>
+}

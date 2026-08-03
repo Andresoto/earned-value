@@ -7,7 +7,21 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./features/dashboard/pages/dashboard').then((m) => m.Dashboard)
+        loadComponent: () => import('./features/dashboard/pages/dashboard/dashboard').then((m) => m.Dashboard),
+        children: [
+          {
+            path: 'projects',
+            loadComponent: () => import('./features/dashboard/pages/project-list/project-list').then((m) => m.ProjectList)
+          },
+          {
+            path: 'projects/new',
+            loadComponent: () => import('./features/dashboard/pages/project-form/project-form').then((m) => m.ProjectForm)
+          },
+          {
+            path: 'projects/edit/:id',
+            loadComponent: () => import('./features/dashboard/pages/project-form/project-form').then((m) => m.ProjectForm)
+          }
+        ]
       }
     ]
   }
