@@ -6,6 +6,7 @@ import { GetProjectUseCase } from "../../src/domain/usecases/projects/get-projec
 import { ListProjectsUseCase } from "../../src/domain/usecases/projects/list-projects.use-case";
 import { UpdateProjectUseCase } from "../../src/domain/usecases/projects/update-project.use-case";
 import { DeleteProjectUseCase } from "../../src/domain/usecases/projects/delete-project.use-case";
+import { GetProjectEvmSummaryUseCase } from "../../src/domain/usecases/projects/get-project-evm-summary.use-case";
 import { CreateActivityUseCase } from "../../src/domain/usecases/activities/create-activity.use-case";
 import { GetActivityUseCase } from "../../src/domain/usecases/activities/get-activity.use-case";
 import { ListActivitiesByProjectUseCase } from "../../src/domain/usecases/activities/list-activities-by-project.use-case";
@@ -25,6 +26,7 @@ export function buildTestApp(): Express {
         new ListProjectsUseCase(projectRepository),
         new UpdateProjectUseCase(projectRepository),
         new DeleteProjectUseCase(projectRepository),
+        new GetProjectEvmSummaryUseCase(projectRepository, activityRepository),
     );
 
     const activityController = new ActivityController(

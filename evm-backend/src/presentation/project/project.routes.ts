@@ -7,6 +7,7 @@ export function createProjectRouter(projectController: ProjectController): Route
     router.post("/", projectController.create);
     router.get("/", projectController.listAll);
     router.get("/:id", projectController.getOne);
+    router.get("/:id/summary", projectController.getSummary);
     router.put("/:id", projectController.update);
     router.delete("/:id", projectController.remove);
 
