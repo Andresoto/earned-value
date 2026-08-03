@@ -1,4 +1,22 @@
 import { EvmCalculationService } from "../../src/domain/services/evm-calculation.service";
+import { Activity } from "../../src/domain/activity/activity.entity";
+
+function buildActivity(props: {
+    budgetAtCompletion: number;
+    plannedProgressPercentage: number;
+    actualProgressPercentage: number;
+    actualCost: number;
+}): Activity {
+    const now = new Date();
+    return Activity.reconstruct({
+        id: "11111111-1111-1111-1111-111111111111",
+        name: "Test activity",
+        projectId: "22222222-2222-2222-2222-222222222222",
+        createdAt: now,
+        updatedAt: now,
+        ...props,
+    });
+}
 
 describe("EvmCalculationService", () => {
     it("calculates indicators for normal values", () => {
@@ -75,5 +93,58 @@ describe("EvmCalculationService", () => {
         expect(result.vac).toBe(0);
         expect(result.cpiInterpretation).toBe("Sobre presupuesto");
         expect(result.spiInterpretation).toBe("Atrasado");
+    });
+
+    describe("calculateProjectConsolidatedEvm", () => {
+        it("sums absolute BAC/PV/EV/AC across activities before deriving CPI/SPI/EAC/VAC", () => {
+            const activities = [
+                buildActivity({
+                    budgetAtCompletion: 10000,
+                    plannedProgressPercentage: 50,
+                    actualProgressPercentage: 40,
+                    actualCost: 4500,
+                }),
+                buildActivity({
+                    budgetAtCompletion: 5000,
+                    plannedProgressPercentage: 100,
+                    actualProgressPercentage: 100,
+                    actualCost: 5200,
+                }),
+            ];
+
+            const result = EvmCalculationService.calculateProjectConsolidatedEvm(activities);
+
+            expect(result.totalBAC).toBe(15000);
+            expect(result.totalPV).toBe(10000);
+            expect(result.totalEV).toBe(9000);
+            expect(result.totalAC).toBe(9700);
+            expect(result.totalCV).toBe(-700);
+            expect(result.totalSV).toBe(-1000);
+            expect(result.totalCPI).toBeCloseTo(0.9278, 4);
+            expect(result.totalSPI).toBe(0.9);
+            expect(result.totalEAC).toBeCloseTo(16166.6667, 4);
+            expect(result.totalVAC).toBeCloseTo(-1166.6667, 4);
+            expect(result.cpiInterpretation).toBe("Sobre presupuesto");
+            expect(result.spiInterpretation).toBe("Atrasado");
+        });
+
+        it("returns safe zeros for an empty activities array", () => {
+            const result = EvmCalculationService.calculateProjectConsolidatedEvm([]);
+
+            expect(result).toEqual({
+                totalBAC: 0,
+                totalPV: 0,
+                totalEV: 0,
+                totalAC: 0,
+                totalCV: 0,
+                totalSV: 0,
+                totalCPI: 1,
+                totalSPI: 1,
+                totalEAC: 0,
+                totalVAC: 0,
+                cpiInterpretation: "En presupuesto",
+                spiInterpretation: "A tiempo",
+            });
+        });
     });
 });
