@@ -41,7 +41,7 @@
       </thead>
       <tbody>
         @for (activity of activities(); track activity.id) {
-        <tr>
+        <tr class="activity-row">
           <td class="name">{{ activity.name }}</td>
           <td class="number">{{ activity.budgetAtCompletion | number: '1.2-2' }}</td>
           <td class="number">{{ activity.plannedProgressPercentage | number: '1.0-2' }}%</td>

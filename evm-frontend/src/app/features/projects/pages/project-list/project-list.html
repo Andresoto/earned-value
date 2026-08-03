@@ -31,7 +31,7 @@
       </thead>
       <tbody>
         @for (project of projects(); track project.id) {
-        <tr>
+        <tr class="project-row">
           <td class="name">{{ project.name }}</td>
           <td class="description">{{ project.description || '—' }}</td>
           <td class="created-at">{{ project.createdAt | date: 'short' }}</td>
