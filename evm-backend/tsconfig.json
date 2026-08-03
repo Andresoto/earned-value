@@ -5,11 +5,15 @@
     "rootDir": "src",
     "outDir": "dist/",
 
+    // node10 is the correct resolution for a plain Node/CommonJS backend (no bundler); silence the TS7 deprecation notice.
+    "ignoreDeprecations": "5.0",
+
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "es2022",
+    "module": "commonjs",
+    "moduleResolution": "node10",
     "target": "esnext",
-    "types": [],
+    "types": ["node"],
     "esModuleInterop": true,
     // For nodejs:
     // "lib": ["esnext"],
@@ -41,5 +45,7 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  "include": ["src"]
 }
+

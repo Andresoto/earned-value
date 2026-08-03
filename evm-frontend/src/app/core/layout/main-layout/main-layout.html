@@ -1,0 +1,9 @@
+<div class="layout" [class.sidebar-collapsed]="!isSidebarOpen()">
+  <app-alert />
+  <app-navbar (toggleSidebar)="toggleSidebar()" />
+  <app-sidebar [isOpen]="isSidebarOpen()" />
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

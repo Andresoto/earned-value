@@ -1,0 +1,136 @@
+<div class="activity-form-container">
+  <div class="form-header">
+    <h1>
+      @if (isEditMode()) {
+      Edit Activity
+      } @else {
+      Create New Activity
+      }
+    </h1>
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-error">
+    <p>{{ error() }}</p>
+  </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="activity-form">
+    <div class="form-group">
+      <label for="name" class="label">Activity Name *</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Enter activity name"
+        class="input"
+        [class.input-error]="form.get('name')?.invalid && form.get('name')?.touched"
+      />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+      <p class="error-message">{{ getErrorMessage('name') }}</p>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="budgetAtCompletion" class="label">Budget at Completion (BAC) *</label>
+        <input
+          id="budgetAtCompletion"
+          type="number"
+          step="0.01"
+          formControlName="budgetAtCompletion"
+          placeholder="0.00"
+          class="input"
+          [class.input-error]="
+            form.get('budgetAtCompletion')?.invalid && form.get('budgetAtCompletion')?.touched
+          "
+        />
+        @if (form.get('budgetAtCompletion')?.invalid && form.get('budgetAtCompletion')?.touched) {
+        <p class="error-message">{{ getErrorMessage('budgetAtCompletion') }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="actualCost" class="label">Actual Cost (AC) *</label>
+        <input
+          id="actualCost"
+          type="number"
+          step="0.01"
+          formControlName="actualCost"
+          placeholder="0.00"
+          class="input"
+          [class.input-error]="form.get('actualCost')?.invalid && form.get('actualCost')?.touched"
+        />
+        @if (form.get('actualCost')?.invalid && form.get('actualCost')?.touched) {
+        <p class="error-message">{{ getErrorMessage('actualCost') }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="plannedProgressPercentage" class="label">Planned Progress (%) *</label>
+        <input
+          id="plannedProgressPercentage"
+          type="number"
+          step="0.01"
+          min="0"
+          max="100"
+          formControlName="plannedProgressPercentage"
+          placeholder="0"
+          class="input"
+          [class.input-error]="
+            form.get('plannedProgressPercentage')?.invalid &&
+            form.get('plannedProgressPercentage')?.touched
+          "
+        />
+        @if (form.get('plannedProgressPercentage')?.invalid &&
+        form.get('plannedProgressPercentage')?.touched) {
+        <p class="error-message">{{ getErrorMessage('plannedProgressPercentage') }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="actualProgressPercentage" class="label">Actual Progress (%) *</label>
+        <input
+          id="actualProgressPercentage"
+          type="number"
+          step="0.01"
+          min="0"
+          max="100"
+          formControlName="actualProgressPercentage"
+          placeholder="0"
+          class="input"
+          [class.input-error]="
+            form.get('actualProgressPercentage')?.invalid &&
+            form.get('actualProgressPercentage')?.touched
+          "
+        />
+        @if (form.get('actualProgressPercentage')?.invalid &&
+        form.get('actualProgressPercentage')?.touched) {
+        <p class="error-message">{{ getErrorMessage('actualProgressPercentage') }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || isLoading()">
+        @if (isLoading()) {
+        Saving...
+        } @else if (isEditMode()) {
+        Update Activity
+        } @else {
+        Create Activity
+        }
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="isLoading()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

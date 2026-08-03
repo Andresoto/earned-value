@@ -1,1 +1,55 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  /* Primary palette - dark navy */
+  --color-primary: #041233;
+  --color-primary-dark: #020a1f;
+  --color-primary-light: #112b66;
+  --color-primary-50: #e6e9f0;
+
+  /* Accent palette - cyan */
+  --color-accent: #02bdc7;
+  --color-accent-dark: #029ba3;
+  --color-accent-light: #3ad4dc;
+  --color-accent-50: #e0f9fa;
+
+  /* Neutrals */
+  --color-white: #ffffff;
+  --color-gray-50: #f8f9fa;
+  --color-gray-100: #eef1f4;
+  --color-gray-300: #cbd2d9;
+  --color-gray-500: #6b7280;
+  --color-gray-700: #374151;
+
+  /* Semantic tokens */
+  --color-text: var(--color-primary);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-inverse: var(--color-white);
+  --color-background: var(--color-gray-50);
+  --color-surface: var(--color-white);
+  --color-border: var(--color-gray-300);
+
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

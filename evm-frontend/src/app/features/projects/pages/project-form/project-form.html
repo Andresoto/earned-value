@@ -1,0 +1,73 @@
+<div class="project-form-container">
+  <div class="form-header">
+    <h1>
+      @if (isEditMode()) {
+      Edit Project
+      } @else {
+      Create New Project
+      }
+    </h1>
+  </div>
+
+  @if (error()) {
+  <div class="alert alert-error">
+    <p>{{ error() }}</p>
+  </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="project-form">
+    <div class="form-group">
+      <label for="name" class="label">Project Name *</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Enter project name"
+        class="input"
+        [class.input-error]="form.get('name')?.invalid && form.get('name')?.touched"
+      />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+      <p class="error-message">{{ getErrorMessage('name') }}</p>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="label">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Enter project description (optional)"
+        class="textarea"
+        rows="5"
+        [class.input-error]="form.get('description')?.invalid && form.get('description')?.touched"
+      ></textarea>
+      @if (form.get('description')?.invalid && form.get('description')?.touched) {
+      <p class="error-message">{{ getErrorMessage('description') }}</p>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="form.invalid || isLoading()"
+      >
+        @if (isLoading()) {
+        Saving...
+        } @else if (isEditMode()) {
+        Update Project
+        } @else {
+        Create Project
+        }
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="isLoading()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
